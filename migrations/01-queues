@@ -1,0 +1,9 @@
+CREATE OR REPLACE FUNCTION time_now()
+RETURNS TIMESTAMPZ AS $$
+  SELECT clock_timestamp();
+  $$ LANGUAGE sql IMMUTABLE;
+
+CREATE TABLE IF NOT EXISTS queues (
+  name string VARCHAR(50) PRIMARY KEY,
+  created_at TIMESTAMPZ GENERATED ALWAYS AS (time_now()) STORED
+)
